@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 1182: Burr–Erdős–Faudree–Rousseau–Schelp Lower Bound on Triangle-Good
+    Edge Threshold'
+  description: 'Lean 4 formalization of Burr, Erdős, Faudree, Rousseau, and Schelp
+    (1980, Theorem 1(a)): for every n ≥ 4, every connected graph on n vertices with
+    at most n + ⌊(2n + 1)/15⌋ edges is 3-good (satisfies R(K_3, G) = 2n - 1), establishing
+    n + ⌊(2n + 1)/15⌋ ≤ F(n).'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C55
+  - 05C35
+sources:
+- title: An extremal problem in generalized Ramsey theory
+  authors:
+  - S. A. Burr
+  - P. Erdős
+  - R. J. Faudree
+  - C. C. Rousseau
+  - R. H. Schelp
+  location: Ars Combinatoria 10 (1980), 193–203; https://www.renyi.hu/~p_erdos/1980-04.pdf
+  type: paper
+  relationship: formalizes
+  note: 'Primary mathematical proof source for Theorem 1(a) and Lemmas 1.1–1.4 formalized here (n + floor((2n+1)/15) <= F(n) for all n >= 4).'
+- title: Problems and results in combinatorial analysis and combinatorial number theory
+  authors:
+  - P. Erdős
+  location: Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (1978), 29–40; https://www.renyi.hu/~p_erdos/1978-36.pdf
+  type: paper
+  relationship: background
+  note: 'Original problem formulation (p. 33) of the extremal edge threshold for 3-good graphs.'
+- title: 'Erdős Problem #1182'
+  location: https://www.erdosproblems.com/1182
+  type: website
+  relationship: background
+  note: 'Problem statement and literature overview for Erdős Problem #1182.'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1182.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/01fdb69ae97b3672491f085c4d5196f2cfd5047f/FormalConjectures/ErdosProblems/1182.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement: Erdos1182.erdos_1182.variants.befrs_lower (with SimpleGraph.graphRamsey from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean).'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/01fdb69ae97b3672491f085c4d5196f2cfd5047f/FormalConjectures/ErdosProblems/1182.lean
+  relationship: adapts
+  note: 'Adapted Erdos1182.erdos_1182.variants.befrs_lower from upstream commit 01fdb69ae97b3672491f085c4d5196f2cfd5047f.'
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000021
+  relationship: independent
+  note: 'Independent formalization of other variants of Erdős Problem #1182 (parts.i, parts.ii, parts.iii, ramsey_ge).'
+- id: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011
+  relationship: independent
+  note: 'Independent formalization of Chvátal tree-goodness and F(n) >= n - 1 variants of Erdős Problem #1182.'
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos1182.erdos_1182.variants.befrs_lower
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos1182
+  statements:
+  - name: erdos_1182.variants.befrs_lower
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/1182.lean at
+      commit 01fdb69ae97b3672491f085c4d5196f2cfd5047f.

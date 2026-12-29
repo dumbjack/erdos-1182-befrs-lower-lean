@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1182.erdos_1182.variants.befrs_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "SimpleGraph.graphRamsey",
+    "Erdos1182.IsTriangleGood",
+    "Erdos1182.F"
+  ]
+}
